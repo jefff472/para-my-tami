@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Tamara ❤️</title>
+    <!-- Fuentes de Google para que se vea elegante -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0f0c29;  /* Fallback */
+            background: linear-gradient(to bottom, #24243e, #302b63, #0f0c29);
+            height: 100vh;
+            overflow: hidden;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Fondo de estrellas (Canvas) */
+        #stars-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+        }
+
+        /* Pantalla de inicio (Botón) */
+        #welcome-screen {
+            position: fixed;
+            z-index: 100;
+            background: rgba(15, 12, 41, 0.95);
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s;
+        }
+        .btn-open {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(255, 75, 43, 0.6);
+            animation: pulse 2s infinite;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Contenedor del mensaje */
+        #message-container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 90%;
+            text-align: center;
+            display: none; /* Se muestra al dar clic */
+            opacity: 0;
+            transition: opacity 2s;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, #ff9a9e, #fecfef);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(255, 154, 158, 0.5);
+        }
+
+        #typewriter-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            min-height: 200px;
+            text-align: left;
+            white-space: pre-line; /* Respeta los saltos de línea */
+        }
+
+        /* Cursor parpadeante */
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2rem;
+            background: white;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+
+        /* Animaciones */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Corazón de fondo sutil */
+        .heart-bg {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20rem;
+            opacity: 0.03;
+            color: red;
+            z-index: -1;
+            animation: heartbeat 3s infinite;
+        }
+        @keyframes heartbeat {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            15% { transform: translate(-50%, -50%) scale(1.1); }
+            30% { transform: translate(-50%, -50%) scale(1); }
+            45% { transform: translate(-50%, -50%) scale(1.1); }
+            60% { transform: translate(-50%, -50%) scale(1); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            #message-container { padding: 20px; }
+            #typewriter-text { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas para estrellas -->
+    <canvas id="stars-canvas"></canvas>
+
+    <!-- Pantalla de Bienvenida -->
+    <div id="welcome-screen">
+        <button class="btn-open" onclick="startExperience()">Para Tamara 💌</button>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div id="message-container">
+        <div class="heart-bg">❤️</div>
+        <h1>Mi Promesa Eterna</h1>
+        <div id="typewriter-text"></div><span class="cursor"></span>
+    </div>
+
+    <!-- AUDIO: Cambia 'cancion.mp3' por el nombre de tu archivo descargado -->
+    <audio id="bg-music" loop>
+        <source src="cancion.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // 1. CONFIGURACIÓN DEL TEXTO
+        const message = `Perdóname, amor mío.
+
+Sé que no soy el hombre perfecto, pero te amo como a nadie he amado en mi vida. Daría todo, incluso mi vida por ti, por esa felicidad que a mí me envuelve de calor y cariño aun en la distancia.
+
+No te imaginas cuánto me esfuerzo para ser mejor, para ser el hombre que deseas que sea. Sé que últimamente hemos tenido discusiones, pero quiero que sepas que, sin importar lo que pase, mi amor por ti nunca cambiará. 
+
+Por muy mal que podamos estar, siempre voy a amarte y respetarte. Aun en la distancia y aunque pasen las semanas o meses, mi amor por ti seguirá firme y agrandándose más y más.
+
+Las peleas y los desacuerdos nunca serán más grandes que lo que yo siento por ti. MI AMOR por ti es inmensamente grande y eterno.
+
+Siempre serás esa chica que ilumina mis días y mi corazón. ❤️`;
+
+        // 2. ANIMACIÓN DE FONDO (CANVAS)
+        const canvas = document.getElementById('stars-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const stars = [];
+        for(let i=0; i<150; i++) {
+            stars.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 1.5,
+                speed: Math.random() * 0.5 + 0.1
+            });
+        }
+
+        function animateStars() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = "white";
+            stars.forEach(star => {
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI*2);
+                ctx.fill();
+                star.y -= star.speed;
+                if(star.y < 0) star.y = height;
+            });
+            requestAnimationFrame(animateStars);
+        }
+        animateStars();
+
+        // 3. MÁQUINA DE ESCRIBIR
+        let i = 0;
+        const speed = 45; // Velocidad de escritura (ms)
+        const textElement = document.getElementById("typewriter-text");
+
+        function typeWriter() {
+            if (i < message.length) {
+                textElement.innerHTML += message.charAt(i);
+                i++;
+                setTimeout(typeWriter, speed);
+            } else {
+                document.querySelector(".cursor").style.display = "none";
+            }
+        }
+
+        // 4. INICIAR EXPERIENCIA
+        function startExperience() {
+            // Ocultar botón
+            document.getElementById('welcome-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('welcome-screen').style.display = 'none';
+            }, 1000);
+
+            // Mostrar mensaje
+            const container = document.getElementById('message-container');
+            container.style.display = 'block';
+            setTimeout(() => {
+                container.style.opacity = '1';
+                typeWriter(); // Iniciar texto
+            }, 800);
+
+            // Iniciar música
+            const audio = document.getElementById('bg-music');
+            audio.volume = 0.4; // Volumen suave
+            audio.play().catch(error => console.log("Error al reproducir: ", error));
+        }
+    </script>
+</body>
+</html>
